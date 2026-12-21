@@ -6,7 +6,7 @@ Ce dépôt contient deux parties séparées :
 - **[`projet/`](projet/)** : le projet personnel, « Reconstruire une image à partir de ses
   seuls contours ».
 
-**Auteur :** *(à compléter : nom, groupe, et les autres membres s'il y en a)*
+**Auteur :** Benoit Catry, groupe *(à compléter)*. Projet réalisé seul.
 
 ## Le projet
 
