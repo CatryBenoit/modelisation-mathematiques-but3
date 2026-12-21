@@ -419,6 +419,9 @@ l'interprétation…)*
 
 ## Sources des images
 
+Ces images sont utilisées uniquement dans un cadre éducatif, pour ce projet. Les droits restent
+à leurs auteurs.
+
 - Grace Hopper : image d'exemple fournie avec matplotlib (`grace_hopper.jpg`).
 - Portrait : *(à compléter : d'où vient la photo)*.
 - Montagne : *(à compléter : photographe et lien ; une signature est visible en bas à
