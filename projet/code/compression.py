@@ -140,6 +140,24 @@ def taille_png(img):
     return 8 * len(tampon.getvalue())
 
 
+def svd_meme_budget(img, budget, precision=BITS_VALEUR):
+    """Plus grand rang de SVD dont le coût (comptage entropique) tient dans `budget` bits.
+
+    Renvoie (k, approximation, erreur relative, bits). Si même le rang 1 dépasse le
+    budget, renvoie le rang 1 (son coût est alors supérieur au budget).
+    """
+    meilleur = None
+    for k in range(1, min(img.shape) + 1):
+        approx, err, bits = methode_svd(img, k, precision)
+        if bits["entropique"] > budget:
+            break  # le coût croît avec le rang
+        meilleur = (k, approx, err, bits["entropique"])
+    if meilleur is None:
+        approx, err, bits = methode_svd(img, 1, precision)
+        meilleur = (1, approx, err, bits["entropique"])
+    return meilleur
+
+
 def meilleure_sous_budget(points, budget):
     """Plus petite erreur parmi les points (bits, erreur) qui tiennent dans le budget."""
     ok = [e for b, e in points if b <= budget]

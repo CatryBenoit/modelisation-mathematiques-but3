@@ -6,7 +6,7 @@ Ce dépôt contient deux parties séparées :
 - **[`projet/`](projet/)** : le projet personnel, « Reconstruire une image à partir de ses
   seuls contours ».
 
-**Auteur :** Benoit Catry, groupe *(à compléter)*. Projet réalisé seul.
+**Auteur :** Benoit Catry. Projet réalisé seul.
 
 ## Le projet
 
@@ -36,6 +36,6 @@ demande `pip install networkx scipy`. Les énoncés viennent du
 
 ## Usage de l'IA
 
-Le code du projet et les notebooks des TP ont été écrits avec l'aide de Claude (Anthropic).
+Le code du projet ont été écrits avec l'aide de Claude.
 Le détail, avec ce qui a été vérifié à la main, est dans
 [`projet/README.md`](projet/README.md#utilisation-de-lia).

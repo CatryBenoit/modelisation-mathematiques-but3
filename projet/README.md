@@ -110,8 +110,9 @@ calculs restent rapides.
 - Le gradient de `f` calculé à la main est comparé à une différence finie centrée :
   écart relatif de 1e-9, donc correct.
 - Sur Grace Hopper (150 × 128, 10 % de contours), la descente de gradient (20 000
-  itérations) et le gradient conjugué de scipy donnent la même reconstruction
-  (erreur 0,244 par rapport à l'image d'origine).
+  itérations) et le gradient conjugué de scipy ont la même erreur par rapport à
+  l'image d'origine (0,244). Pas la même reconstruction pour autant : après 20 000
+  itérations, la descente est encore à 3 % de la solution exacte.
 
 ![reconstructions](figures/etape1_reconstructions.png)
 
@@ -338,7 +339,7 @@ sa meilleure précision, et l'image fait 128 pixels de large.
   donc ils ne sont pas indépendants.
 - **Elle se trompe deux fois, sur le perroquet**, à 20 et 30 % de contours. La concentration
   atteint 96 %, mais la SVD reste presque 6 fois meilleure.
-- **Pourquoi ?** 95 % de l'erreur ou plus se trouve alors dans les 0,23 % de fréquences les plus basses :
+- **Pourquoi ?** 93 à 97 % de l'erreur se trouve alors dans les 0,23 % de fréquences les plus basses :
   c'est le fond flou. Un dégradé lent a un gradient minuscule en chaque pixel, donc il ne pèse
   presque rien dans la concentration. Mais additionné sur toute l'image, il fait une grande
   différence de luminosité. Ce sont les directions de petite valeur propre de DᵀD, celles qui
@@ -383,7 +384,7 @@ contours et SVD, sauf quand l'image contient un grand dégradé lent.
 ## Limites et regard critique
 
 - **L'erreur relative ne dit pas tout.** Sur Grace Hopper, la SVD a une erreur plus
-  faible (0,150 contre 0,244), mais à l'œil la reconstruction par contours paraît plus
+  faible (0,183 contre 0,244, au même budget de bits), mais à l'œil la reconstruction par contours paraît plus
   propre, avec des bords nets et sans rayures. Nous n'avons pas utilisé de mesure
   perceptive (comme le SSIM).
 - **L'erreur relative dépend de la luminosité** (voir le résultat 1). Elle ne permet pas
@@ -408,14 +409,10 @@ contours et SVD, sauf quand l'image contient un grand dégradé lent.
 ## Utilisation de l'IA
 
 Le code de ce projet a été écrit avec l'aide de Claude (Anthropic) : le script de départ
-et les scripts des étapes 2 à 8, ainsi que les notebooks de `../tp/` (à partir des énoncés du
-cours). L'IA a aussi proposé le plan des étapes et une première
-interprétation des résultats.
+et les scripts des étapes 2 à 8. L'IA a aussi proposé une première version du plan des étapes,
+que j'ai beaucoup modifiée, et une première interprétation des résultats.
 
-**Ce que j'ai fait et vérifié moi-même :** *(à compléter avec tes propres mots, par
-exemple : relire et comprendre chaque fonction, refaire un calcul à la main, vérifier la
-formule des valeurs propres, choisir les images, relancer les scripts, rédiger
-l'interprétation…)*
+**Ce que j'ai fait et vérifié moi-même :** la réalisation du plan du projet, la vérification du code et des résultats, et l'interprétation des résultats, avec l'aide de Claude.
 
 ## Sources des images
 

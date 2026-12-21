@@ -13,7 +13,8 @@ Idée
    On le fait par descente de gradient (TP3, étapes 3-4), avec un pas
    eta < 2/L, où L est la plus grande valeur propre de DᵀD, obtenue par
    puissance itérée (TP1).
-4. On compare, à stockage égal, avec la SVD tronquée (TP1).
+4. On compare, à budget de bits égal (comptage entropique, étape 5), avec la SVD
+   tronquée (TP1).
 
 Lancement
 ---------
@@ -29,9 +30,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from compression import methode_contours, svd_meme_budget
 from contours import (charger_image, descente, erreur_relative, extraire_contours,
                       figure, operateur_gradient, puissance_iteree, reconstruire,
-                      svd_tronquee, verifier_gradient)
+                      verifier_gradient)
 
 
 # ---------------------------------------------------------------------------
@@ -88,14 +90,14 @@ def main():
     print(f"\nDescente ({args.iterations} itérations, pas 1.9/L) : {t_gd:.1f} s, "
           f"erreur vs image = {err_img_gd:.3f}, vs solution exacte = {err_gd[-1]:.2e}")
 
-    # --- Comparaison avec la SVD à stockage égal ---------------------------
-    # Contours : 3 nombres par pixel gardé (position, gx, gy) + la moyenne.
-    stockage = 3 * int(masque.sum()) + 1
-    k = max(1, stockage // (h + w + 1))  # une couche de SVD = h + w + 1 nombres
-    img_svd = svd_tronquee(img, k)
-    err_svd = erreur_relative(img_svd, img)
-    print(f"\nStockage contours : {stockage} nombres ({100 * stockage / n:.0f} % de l'image)")
-    print(f"SVD de rang {k} (même stockage) : erreur vs image = {err_svd:.3f}")
+    # --- Comparaison avec la SVD à budget égal (en bits, comptage entropique) --
+    # Le coût des contours : position (entropie conditionnelle) + valeurs gx, gy sur
+    # 8 bits (entropie) + moyenne et échelle. Même calcul qu'à l'étape 5.
+    bits_contours = methode_contours(img, D, args.pourcentage)[2]["entropique"]
+    k, img_svd, err_svd, bits_svd = svd_meme_budget(img, bits_contours)
+    print(f"\nBudget des contours : {bits_contours / n:.2f} bits par pixel (comptage entropique)")
+    print(f"SVD de rang {k} (même budget, {bits_svd / n:.2f} bits par pixel) : "
+          f"erreur vs image = {err_svd:.3f}")
     print(f"Contours (solution exacte)      : erreur vs image = "
           f"{erreur_relative(u_cg, img.ravel()):.3f}")
 
@@ -105,7 +107,7 @@ def main():
         (img, "Image d'origine"),
         (masque.reshape(h, w), f"Contours gardés ({args.pourcentage:g} %)"),
         (u_gd.reshape(h, w), f"Reconstruction par contours\nerreur {err_img_gd:.3f}"),
-        (img_svd, f"SVD rang {k} (même stockage)\nerreur {err_svd:.3f}"),
+        (img_svd, f"SVD rang {k} (même budget)\nerreur {err_svd:.3f}"),
     ]
     for ax, (im, titre) in zip(axes, vues):
         ax.imshow(np.clip(im, 0, 1), cmap="gray", vmin=0, vmax=1)
